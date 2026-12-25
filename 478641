@@ -1,0 +1,6 @@
+const M='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/';
+const FILE=['./','index.html','app.js','manifest.json','ikon-192.png','ikon-512.png',M+'dist/face-api.js',
+...['tiny_face_detector','face_landmark_68_tiny','face_recognition'].flatMap(n=>[M+`model/${n}_model-weights_manifest.json`,M+`model/${n}_model.bin`])];
+self.addEventListener('install',e=>e.waitUntil(caches.open('absensi-v5').then(c=>c.addAll(FILE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=='absensi-v5').map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
