@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absensi Wajah</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14532d">
+<style>
+body{margin:0;font:16px system-ui,sans-serif;background:#f3f6f4;color:#14201a}
+header{background:#14532d;color:#fff;padding:12px 16px}header b{font-size:20px}#info{font-size:13px}
+nav{display:flex}nav button{flex:1;border-radius:0;background:#dbe7df;color:#14201a}nav .on{background:#fff;font-weight:700}
+main{padding:12px;max-width:520px;margin:auto}
+video{width:100%;max-height:50vh;background:#000;border-radius:8px}
+input,select,button{font:inherit;padding:11px;border:1px solid #9db3a6;border-radius:6px;box-sizing:border-box}
+input,select{width:100%;margin:4px 0;background:#fff}
+button{background:#14532d;color:#fff;margin:4px 0;cursor:pointer}
+#pesan{font-size:22px;font-weight:700;text-align:center;min-height:56px;margin:8px 0}
+li{margin:6px 0}li button{padding:4px 10px;background:#9f1239;margin-left:8px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><b>Absensi Wajah</b><div id="info">Memuat model, mohon tunggu…</div></header>
+<nav><button data-t="absen" class="on">Absen</button><button data-t="daftar">Daftar</button><button data-t="rekap">Rekap</button></nav>
+<main>
+<div id="cam"><video id="v" autoplay muted playsinline></video><button id="ganti">Ganti kamera</button></div>
+<section id="absen"><select id="kAbsen"></select><button id="mulai">Mulai absen</button><div id="pesan"></div></section>
+<section id="daftar" hidden><input id="nis" placeholder="NIS"><input id="nama" placeholder="Nama"><input id="kelas" placeholder="Kelas, contoh 7A">
+<button id="ambil">Ambil wajah (0/3)</button><p>Ambil 3 kali: lurus, sedikit ke kiri, sedikit ke kanan.</p><ul id="daftarSiswa"></ul></section>
+<section id="rekap" hidden><input type="date" id="tgl"><p id="jumlah"></p><button id="csv">Unduh rekap (CSV)</button>
+<button id="cadang">Unduh cadangan data</button><p>Pulihkan dari cadangan:</p><input type="file" id="pulih" accept=".json"></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+<script src="app.js"></script></body></html>
